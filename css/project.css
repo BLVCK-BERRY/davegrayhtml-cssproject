@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Fugaz+One&family=Nunito&display=swap');
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+table {
+  font: inherit;
+}
+
+:root {
+  /* || FONTS */
+  --FF: "Nunito", sans-serif;
+  --FF-HEADINGS: sans-serif;
+  --FS: clamp(1rem, 2.2vh, 1.5rem);
+  --FC: whitesmoke;
+
+  /* || COLOR */
+  --DC: black;
+  --LC: white;
+  --BGIMAGE: linear-gradient(to bottom, #000, #808080);
+  --BGCOLOR: #333;
+  --HEADER-BGCOLOR: #000;
+  --HEADER-COLOR: #fff;
+  --NAV-LINK-COLOR: #fff;
+  --NAV-LINK-HOVER-COLOR: gold;
+  --FOOTER-BGCOLOR: #000;
+
+  /* || GENERAL STYLES */
+  --BORDER: 3px solid whitesmoke;
+  --BORDER-RADIUS: 15px;
+  --PADDING-TB: 0.5rem;
+  --PADDING-SIDE: 2.5%;
+  --MARGIN: clamp(1em, 2.5vh, 1.5em) 0;
+
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--BGIMAGE);
+  font-family: var(--FF);
+  font-size: var(--FS);
+}
+
+body {
+  background-color: var(--BGCOLOR);
+  color: var(--LC);
+  min-height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  border-left: var(--BORDER);
+  border-right: var(--BORDER);
+  box-shadow: 0 0 10px var(--LC);
+  position: relative;
+}
+
+.header {
+  background-color: var(--HEADER-BGCOLOR);
+  color: var(--HEADER-COLOR);
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  font-weight: bold;
+  box-shadow: 0 0 10px var(--LC);
+}
+
+.header-h1 {
+  text-align: center;
+  font-family: var(--FF-HEADINGS);
+  font-size: clamp(1.6rem, 3.6vh, 2.6rem);
+  padding: var(--PADDING-TB) 0;
+}
+
+.header-nav {
+  border-bottom: var(--BORDER);
+}
+
+.header-ul {
+  padding: var(--PADDING-TB) var(--PADDING-SIDE);
+  list-style: none;
+  display: flex;
+  justify-content: space-evenly;
+  gap: 1rem;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero-h2 {
+  background-color: green;
+  color: #333;
+  padding: 0.25em 0.5em;
+  text-shadow: 2px 2px 5px var(--LC);
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  animation: showWelcome 0.5s ease-in-out 1s forwards;
+}
+
+@keyframes showWelcome {
+  0% {
+    top: -20px;
+    transform: skew(0deg, -5deg) scaleY(0);
+  }
+
+  80% {
+    top: 30px;
+    transform: skew(10deg, -5deg) scaleY(1.2);
+  }
+
+  100% {
+    top: 20px;
+    transform: skew(-10deg, -5deg) scaleY(1);
+  }
+}
+
+
+h1,
+h2,
+h3 {
+  font-family: var(--FF-HEADINGS);
+  letter-spacing: 0.1em;
+}
+
+h2,
+h3 {
+  margin-bottom: 1em;
+  color: var(--FC);
+}
+
+a:any-link {
+  margin-top: 1.5rem;
+  color: var(--NAV-LINK-COLOR);
+  /* font-size: var(--FS); */
+}
+
+a:hover {
+  color: var(--NAV-LINK-HOVER-COLOR);
+}
+
+.main {
+  scroll-margin-top: 6.5rem;
+  border-bottom: var(--BORDER);
+}
+
+article {
+  padding: 1.2rem var(--PADDING-SIDE);
+}
+
+
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.5em;
+  border-radius: var(--BORDER-RADIUS);
+  border-width: 2px;
+}
+
+fieldset {
+  border: transparent;
+  margin: var(--MARGIN);
+}
+
+table {
+  width: 100%;
+  margin: var(--MARGIN);
+  display: content;
+}
+
+th,
+tfoot td {
+  font-weight: 900;
+}
+
+th,
+td {
+  border: var(--BORDER);
+  padding: 1rem 1rem;
+  text-align: center;
+  border: var(--BORDER);
+
+}
+
+thead th:first-child {
+  border-top-left-radius: 1rem;
+}
+
+thead th:last-child {
+  border-top-right-radius: 1rem;
+}
+
+tfoot td {
+  border-radius: 0 0 1rem 1rem;
+}
+
+button {
+  font-weight: bold;
+  padding: 0.5em;
+  border-radius: var(--BORDER-RADIUS);
+}
+
+.center {
+  text-align: center;
+}
+
+footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--HEADER-BGCOLOR);
+  color: var(--HEADER-COLOR);
+  padding: var(--PADDING-TB) var(--PADDING-SIDE);
+  text-align: center;
+}
+
+.footer-edited {
+  position: sticky;
+  bottom: 0;
+}
+
+@media screen and (max-height: 740px) {
+  footer {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    background: var(--HEADER-BGCOLOR);
+    color: var(--HEADER-COLOR);
+    padding: var(--PADDING-TB) var(--PADDING-SIDE);
+    text-align: center;
+  }
+}
